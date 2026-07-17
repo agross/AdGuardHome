@@ -67,6 +67,7 @@
 
           # NOTE: Only run those checks that only need Go and Go tools.
           make \
+              GOTOOLCHAIN="go${{ env.GO_VERSION }}" \
               VERBOSE=1 \
               go-deps \
               go-os-check \
@@ -83,6 +84,7 @@
 
           set -e -f -u -x
           make \
+              GOTOOLCHAIN="go${{ env.GO_VERSION }}" \
               CLIENT_DIR=${{ env.CLIENT_DIR }} \
               VERBOSE=1 \
               deps \
@@ -145,6 +147,7 @@
           # to know about the master branch, while the version script uses it to
           # count the number of commits within the branch.
           make \
+              GOTOOLCHAIN="go${{ env.GO_VERSION }}" \
               CLIENT_DIR=${{ env.CLIENT_DIR }} \
               SIGN=0 \
               VERBOSE=1 \
