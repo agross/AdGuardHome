@@ -8,7 +8,9 @@ import { getAliasesFromTsconfig } from './scripts/tsconfig-aliases.js';
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-    plugins: [solid()],
+    // Tests do not use hot reload. Its virtual refresh URL is not a valid
+    // Windows file URL when Vitest loads JSX modules.
+    plugins: [solid({ hot: false })],
     resolve: {
         conditions: ['development', 'browser'],
         // Force Vite to use a single solid-js instance across all deps,
